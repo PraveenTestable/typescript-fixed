@@ -20,7 +20,7 @@ jobs:
       - run: npm install
       - name: Run Jest with coverage
         run: npm test -- --coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: coverage/
@@ -36,7 +36,7 @@ jobs:
       - run: npm install
       - name: ESLint
         run: npx eslint src tests --format json --output-file eslint-report.json || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: eslint-report
           path: eslint-report.json
@@ -51,7 +51,7 @@ jobs:
           node-version: "20"
       - run: npm install
       - run: npm audit --json > npm-audit.json || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: npm-audit
           path: npm-audit.json
